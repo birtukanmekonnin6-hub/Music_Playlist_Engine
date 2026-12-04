@@ -1,3 +1,4 @@
+
 from song import Song
 from node import Node
 class SinglyLinkedPlaylist:
@@ -63,33 +64,47 @@ class SinglyLinkedPlaylist:
     if new_node.next is None:
       self.tail =new_node
 
-  def remove_song(self,song_id):
+  
+  def remove_song(self, song_id):
     if self.head is None:
-      return None
-    current=self.head
-    previous=None
-    while current is not None:
-      if current.data.song_id==song_id:
-        next_song= current.next
-        if self.current==current:
-          if next_song is not None:
-            self.current==next_song
-          else:
-            self.current=previous
-          if previous is None:
-            self.head=current.next
+        return None
 
-          else:
-            previous.next=current.next
-          if current == self.tail:
-                    self.tail = previous
-          if self.head is None:
-            self.tail=None
-            self.current=None
-          return current.data
-      previous=current
-      current=current.next
+    current = self.head
+    previous = None
+
+    while current is not None:
+        if current.data.song_id == song_id:
+            next_song = current.next
+
+            # Update selected song only when necessary
+            if self.current == current:
+                if next_song is not None:
+                    self.current = next_song
+                else:
+                    self.current = previous
+
+            # Remove the node
+            if previous is None:
+                self.head = current.next
+            else:
+                previous.next = current.next
+
+            # Update tail
+            if current == self.tail:
+                self.tail = previous
+
+            # Handle empty playlist
+            if self.head is None:
+                self.tail = None
+                self.current = None
+
+            return current.data
+
+        previous = current
+        current = current.next
+
     return None
+
   def search_song(self, title):
     result = []
     current = self.head
@@ -111,10 +126,10 @@ class SinglyLinkedPlaylist:
       return None
     if self.current.next is  not None:
       self.current=self.current.next
+      return self.current.data
     else:
         print("You have reached the end of the playlist.")
-
-    return self.current.data
+        return None
   def display_playlist(self):
     if self.head is None:
       return None
@@ -150,3 +165,13 @@ class SinglyLinkedPlaylist:
 
     self.head =previous
     self.tail=old_head
+playlist = SinglyLinkedPlaylist()
+playlist.add_song(101, "A", "Artist A", "Album A", 180)
+playlist.add_song(102, "B", "Artist B", "Album B", 240)
+playlist.add_song(103, "C", "Artist C", "Album C", 200)
+playlist.remove_song(102)
+playlist.display_playlist()
+print("Current:", playlist.current_song().title)
+print("Total:", playlist.total_duration())
+
+  
